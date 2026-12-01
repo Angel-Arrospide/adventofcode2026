@@ -5,6 +5,6 @@ Result: 165807936
 Summary: [('788', 1), ('772', 1), ('497', 2)]
 Result: 302342992
 
-real	0m0.006s
+real	0m0.005s
 user	0m0.005s
-sys	0m0.001s
+sys	0m0.000s

@@ -10,7 +10,7 @@ const int SIZE = 1024;
 int main()
 {
     // WARNING. We assume there is no number >=1024 nor <0 in the input file.
-    int count[SIZE] = {0};
+    char count[SIZE] = {0};
 
     ifstream file("day01.txt");
     if (!file.is_open())
@@ -42,7 +42,7 @@ int main()
     // ============================================
     // Sort
 
-    list<tuple<int, int>> sorted;
+    list<tuple<int, char>> sorted;
     for (int i = 0; i < SIZE; ++i)
     {
         if (count[i] == 0) continue;
@@ -58,15 +58,15 @@ int main()
     // Results part 1
 
     auto it = sorted.begin();
-    tuple<int, int> a = *it++;
-    tuple<int, int> b = *it++;
-    tuple<int, int> c = *it;
+    tuple<int, char> a = *it++;
+    tuple<int, char> b = *it++;
+    tuple<int, char> c = *it;
 
     cout << "--- Part 1 ---" << endl;
     cout << "Summary: [";
-    cout << "('" << get<0>(a) << "', " << get<1>(a) << "), ";
-    cout << "('" << get<0>(b) << "', " << get<1>(b) << "), ";
-    cout << "('" << get<0>(c) << "', " << get<1>(c) << ")]" << endl;
+    cout << "('" << get<0>(a) << "', " << int(get<1>(a)) << "), ";
+    cout << "('" << get<0>(b) << "', " << int(get<1>(b)) << "), ";
+    cout << "('" << get<0>(c) << "', " << int(get<1>(c)) << ")]" << endl;
     cout << "Result: " << get<0>(a) * get<0>(b) * get<0>(c) << endl;
 
     // ============================================
@@ -79,9 +79,9 @@ int main()
 
     cout << "--- Part 2 ---" << endl;
     cout << "Summary: [";
-    cout << "('" << get<0>(a) << "', " << get<1>(a) << "), ";
-    cout << "('" << get<0>(b) << "', " << get<1>(b) << "), ";
-    cout << "('" << get<0>(c) << "', " << get<1>(c) << ")]" << endl;
+    cout << "('" << get<0>(a) << "', " << int(get<1>(a)) << "), ";
+    cout << "('" << get<0>(b) << "', " << int(get<1>(b)) << "), ";
+    cout << "('" << get<0>(c) << "', " << int(get<1>(c)) << ")]" << endl;
     cout << "Result: " << get<0>(a) * get<0>(b) * get<0>(c) << endl;
 
     return EXIT_SUCCESS;
